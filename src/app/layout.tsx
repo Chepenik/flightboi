@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,32 +14,22 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const deploymentUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  process.env.VERCEL_PROJECT_PRODUCTION_URL ??
-  process.env.VERCEL_URL ??
-  "http://localhost:3000";
-
-const siteUrl = deploymentUrl.startsWith("http")
-  ? deploymentUrl
-  : `https://${deploymentUrl}`;
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: "FlightBoi",
   title: {
-    default: "FlightBoi",
+    default: "FlightBoi | Free 3D Flight Game in Your Browser",
     template: "%s | FlightBoi",
   },
   description:
-    "A cinematic browser flight game and aviation familiarization sandbox built with Next.js, Three.js, and React Three Fiber.",
+    "Free 3D flight game that runs in your browser. Pick from 3 aircraft and 5 biomes, race time trials, or learn the basics in Sky Academy.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "FlightBoi",
     description:
-      "Arcade flight wonder, Sky Academy familiarization, cockpit systems, and hidden neon runs in one browser-native Next.js game.",
+      "Free 3D flight game in your browser: arcade flying, cockpit systems and beginner lessons in Sky Academy.",
     url: "/",
     siteName: "FlightBoi",
     images: [
